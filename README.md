@@ -76,6 +76,13 @@ npm start
 
 赛制可沿用示例。要改成四人接力、调整计分方式或替换最后的 AI 专项，需要同步修改[环节与计分规则](lib/game.js)、[双队同步](lib/match.js)和[主持人界面](public/host.html)，并用两队账号完整试赛。
 
+## 联系作者
+
+需要**现成训练题库、赛制调整**或部署与云服务配置协助，欢迎联系：
+
+- 邮箱：[2050026423@qq.com](mailto:2050026423@qq.com)
+- GitHub：[@gonggry](https://github.com/gonggry)（也欢迎直接提 Issue）
+
 ## 参与开发
 
 运行 `npm test` 检查本地修改，提交前请阅读[贡献指南](CONTRIBUTING.md)。原创代码采用 [MIT 许可](LICENSE)。对局与计分见 [lib/game.js](lib/game.js)，双队同步见 [lib/match.js](lib/match.js)。

@@ -1,0 +1,13 @@
+{
+  "name": "ai-quiz-arena",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node demo.cjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

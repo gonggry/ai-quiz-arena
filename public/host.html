@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主持人控场台 · 极速对抗</title>
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/host.css">
+</head>
+<body class="host-body">
+
+<header class="host-top">
+  <div class="ht-left">
+    <span class="live-dot" id="liveDot"></span>
+    浙江省人工智能竞赛（AI+信息素养专项赛）极速对抗模拟系统
+  </div>
+  <div class="ht-right">
+    <select class="ht-teams hidden" id="teamSwitch" title="切换队伍"></select>
+    <span class="ht-team" id="htTeam">—</span>
+    <span class="ht-ver" id="verLabel">—</span>
+    <button class="ghost-btn" id="logoutBtn">退出</button>
+  </div>
+</header>
+
+<!-- 主持人登录 -->
+<main class="gate hidden" id="gate">
+  <div class="gate-card">
+    <h2>主持人登录</h2>
+    <p class="gate-sub">仅用于控场，不参与答题</p>
+    <input id="hAcc" type="text" value="host" placeholder="主持人账号">
+    <input id="hPwd" type="password" placeholder="密码">
+    <div class="cap-row">
+      <input id="hCap" type="text" maxlength="4" placeholder="验证码">
+      <img id="hCapImg" alt="验证码" title="点击刷新">
+    </div>
+    <p class="gate-err" id="hErr"></p>
+    <button class="gate-btn" id="hBtn">登 录</button>
+  </div>
+</main>
+
+<!-- 控场台 -->
+<main class="dash hidden" id="dash">
+
+  <section class="panel timeline-panel">
+    <div class="panel-head">
+      <h3>总时间轴</h3>
+      <span class="phase-chip" id="phaseChip">未开始</span>
+    </div>
+    <div class="clock-big" id="clockBig">40:30</div>
+    <div class="clock-cap" id="clockCap">剩余总时长 · 11.6 正式流程 40 分 30 秒（切换窗口另计）</div>
+
+    <div class="mod-bars" id="modBars"></div>
+
+    <div class="ctrl-row">
+      <button class="c-btn primary" data-host="start">开始极速对抗</button>
+      <button class="c-btn" data-host="pause">暂停</button>
+      <button class="c-btn" data-host="resume">继续</button>
+      <button class="c-btn" data-host="nextPhase">推进下一环节</button>
+      <button class="c-btn danger" data-host="reset">重置对局</button>
+    </div>
+  </section>
+
+  <section class="panel versus-panel">
+    <div class="panel-head">
+      <h3>两队实时对抗</h3>
+      <span class="mini" id="versusState">未启用</span>
+    </div>
+    <div class="cfg-grid">
+      <label>对局模式<select id="matchMode">
+        <option value="training">训练模式 · 各队独立，保留 84 队模拟对手</option>
+        <option value="versus">两队实时对抗 · 同卷同时钟，真实比分</option>
+      </select></label>
+      <label>共用试卷编号（留空随机）<input id="matchSeed" maxlength="64" placeholder="两队使用同一套 40 题"></label>
+    </div>
+    <div class="ctrl-row wrap">
+      <button class="c-btn primary" id="matchApply">应用模式</button>
+      <button class="c-btn" id="matchStart">统一开赛</button>
+      <button class="c-btn" id="matchSkip">跳过切换等待</button>
+      <button class="c-btn" id="matchPause">暂停场次</button>
+      <button class="c-btn" id="matchResume">继续场次</button>
+      <button class="c-btn danger" id="matchReset">重置场次</button>
+    </div>
+    <div class="bank-log" id="matchLog">仅总控主持人可创建对抗场次。选择「两队实时对抗」并应用后，由总控统一开赛；两队同时拿到同一套 40 题、共用同一时钟，抢答只在两支真实队伍之间按提交用时裁决。</div>
+    <details class="bank-help">
+      <summary>11.6 正式流程时刻表与登录提醒</summary>
+      <p>个人接力 8:45—9:03（18 分钟，每人 6 分钟）→ 预留 5 分钟切换团队账号 → 团队抢答 9:08—9:20:30（12 分 30 秒，10 题，每题 15 秒准备倒计时 + 60 秒作答）→ 预留 5 分 30 秒 → AI 专项 9:26—9:36（10 分钟）。</p>
+      <p>考生 8:40 前进入赛事网址 本机训练页面，点「进入比赛」后在等待页待命；第一位选手答完点「交卷并接力」，每人限时 6 分钟，到时系统自动切换下一位。个人接力结束后队长须在 9:05 前登录团队账号，抢答由主持人逐题发放，结束后立刻进入 AI 专项等待页。</p>
+      <p>注意事项：网址不要进错，团队答题时团队账号不要输错。接力节余时间按《附件二》累加至第 3 名队员。</p>
+    </details>
+  </section>
+
+  <section class="panel compare-panel">
+    <div class="panel-head">
+      <h3>两队比分与用时差异</h3>
+      <span class="mini" id="compareStage">—</span>
+    </div>
+    <div class="compare-board" id="compareBoard"><p class="muted">仅在「两队实时对抗」中显示。队员端作答过程中不可见，比赛结束后才向队员开放对比。</p></div>
+  </section>
+
+  <section class="panel board-panel">
+    <div class="panel-head">
+      <h3>实时战况</h3>
+      <span class="score-badge" id="scoreBadge">0 / 0</span>
+    </div>
+    <div class="seats" id="seats"></div>
+    <div class="mod-scores" id="modScores"></div>
+  </section>
+
+  <section class="panel buzz-panel">
+    <div class="panel-head">
+      <h3>抢答控制</h3>
+      <span class="mini" id="buzzState">未进入</span>
+    </div>
+    <div class="ctrl-row wrap">
+      <button class="c-btn" data-host="buzzOpen">发放本题（15秒准备+60秒作答）</button>
+      <button class="c-btn" data-host="buzzLock">结束本题（未提交计0分）</button>
+      <button class="c-btn" data-host="buzzNext">下一题</button>
+    </div>
+    <div class="q-preview" id="buzzPreview">—</div>
+    <div class="q-preview" id="buzzModel">发题后显示本题对手耗时依据</div>
+  </section>
+
+  <section class="panel ai-panel">
+    <div class="panel-head">
+      <h3>AI 专项控制</h3>
+      <span class="mini" id="aiState">未进入</span>
+    </div>
+    <div class="ctrl-row wrap">
+      <button class="c-btn" data-host="aiAllow">放行必答</button>
+      <button class="c-btn" data-host="aiFinish">结束本环节</button>
+    </div>
+    <div class="q-preview" id="aiPreview">—</div>
+  </section>
+
+  <section class="panel config-panel">
+    <div class="panel-head">
+      <h3>赛制设置</h3>
+      <span class="mini">正式题量、分值、时长已锁定</span>
+    </div>
+    <div class="cfg-grid">
+      <label>个人接力（分钟）<input id="cfgRelay" value="18" readonly></label>
+      <label>团队抢答（分钟）<input id="cfgBuzzer" value="12.5" readonly></label>
+      <label>AI 专项（分钟）<input id="cfgAi" value="10" readonly></label>
+      <label>接力题量（01 / 02 / 03）<input id="cfgPerSeat" value="5 / 5 / 10" readonly></label>
+      <label>抢答题数<input id="cfgRounds" value="10" readonly></label>
+      <label>AI 题数<input id="cfgAiCount" value="10" readonly></label>
+      <label>流程口径<input value="11.6 正式流程（固定）" readonly></label>
+      <label>训练范围<select id="cfgMode"><option value="full">完整模拟</option><option value="relay">接力专项</option><option value="relay01">01号专项</option><option value="relay02">02号专项</option><option value="relay03">03号专项</option><option value="buzzer">抢答专项</option><option value="ai">AI专项</option></select></label>
+      <label>控场方式<select id="cfgControl"><option value="auto">自动控场</option><option value="host">主持人控场</option></select></label>
+      <label>抢答排名<select id="cfgRanking"><option value="simulated">84队（含本队）</option><option value="timing">仅记录用时，正确题待排名</option></select></label>
+    </div>
+    <div class="cfg-row">
+      <button class="c-btn" id="shuffleToggle" data-host="shuffle">题目乱序：关</button>
+      <button class="c-btn" id="shuffleRefresh" data-host="shuffleRefresh" disabled>换一种顺序</button>
+      <span class="mini" id="shuffleState">开赛后按多选→单选→判断发放</span>
+    </div>
+    <button class="c-btn" id="saveCfg">保存设置</button>
+  </section>
+
+  <section class="panel bank-panel">
+    <div class="panel-head">
+      <h3>题库管理</h3>
+      <span class="mini" id="cloudState">云同步：检测中</span>
+      <span class="mini" id="bankCount">—</span>
+    </div>
+
+    <div class="bank-actions">
+      <label class="c-btn file-btn">
+        导入 Excel / CSV
+        <input type="file" id="bankFile" accept=".xlsx,.xls,.csv" hidden>
+      </label>
+      <button class="c-btn" id="bankRefresh">刷新列表</button>
+      <button class="c-btn" id="bankBundled">恢复最新题库</button>
+      <button class="c-btn danger" id="bankClear">清空题库</button>
+    </div>
+
+    <details class="bank-help">
+      <summary>表格列名要求</summary>
+      <p>题干、答案（A / ABC / 正确）、选项A至H；题型可填单选/多选/判断，或按同名工作表分类。比赛环节可填接力/抢答/AI专项，留空则共用；AI专项从共用题库的AI相关题中抽取。<br>
+      分值自动按题型匹配：多选 4 分、单选 2.5 分、判断 1 分。</p>
+      <p>可选列：知识模块、来源名称、来源链接、核验日期、题目来源性质。完整模拟需接力20题、抢答10题、AI10题，各模块题型配比不足时禁止开赛。支持分类总览＋单选题／多选题／判断题多工作表格式，自动保留题目ID、知识模块和采集信息。</p>
+    </details>
+
+    <div class="bank-log" id="bankLog">尚未导入题库</div>
+    <div class="bank-list" id="bankList"></div>
+  </section>
+
+  <section class="panel history-panel">
+    <div class="panel-head">
+      <h3>历史成绩</h3>
+      <span class="mini">点击任一场查看逐题得分与用时</span>
+      <span class="mini" id="historyCount">—</span>
+    </div>
+    <div class="history-list" id="historyList">暂无记录</div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="/assets/question-import.js"></script>
+<script src="/assets/host.js"></script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+@charset "UTF-8";
+
+html {
+  font-size: 10px;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+html,
+body,
+.main {
+  height: 100%;
+  min-height: 100%;
+  background: #eff3f7;
+}
+
+*,
+*:before,
+*:after {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: #27274a;
+}
+
+a {
+  text-decoration: none;
+  outline: none;
+}
+
+img {
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------- 整体 */
+
+.login-wrap {
+  height: 100vh;
+  min-height: 580px;
+  position: relative;
+}
+
+.bg-pic {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.img-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ---------------------------------------------------------------- 页头 logo */
+
+.bg-pic .logo-pic {
+  position: absolute;
+  padding: 30px 0;
+  left: 67px;
+  top: 0;
+  z-index: 3;
+}
+
+.bg-pic .logo-pic img {
+  width: 201px;
+  padding-right: 18.5px;
+  display: inline-block;
+  vertical-align: middle;
+  max-height: 70px;
+  max-width: 100%;
+}
+
+.bg-pic .logo-pic p {
+  position: relative;
+  font-size: 28px;
+  color: #08438b;
+  line-height: 44px;
+  font-weight: 600;
+  display: inline-block;
+  vertical-align: middle;
+  padding-left: 18.5px;
+  margin: 0;
+}
+
+.bg-pic .logo-pic p:after {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 44px;
+  background: #6896ce;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.logo-pic.logo-csc2025 img {
+  height: 70px;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-height: none;
+}
+
+.logo-pic.logo-csc2025 p {
+  color: #2d0e8d;
+}
+
+.logo-pic.logo-csc2025 p:after {
+  background: #3f48c2;
+}
+
+/* ---------------------------------------------------------------- 卡片 */
+
+.login-content-wrap {
+  position: absolute;
+  width: 1100px;
+  background: #fff;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--fit-scale, 1));
+  transform-origin: center center;
+  display: flex;
+  z-index: 2;
+}
+
+.admin-bg-wrap1 {
+  width: 400px;
+  flex: none;
+}
+
+.admin-login-bg {
+  width: 400px;
+  height: 100%;
+  display: block;
+}
+
+.admin-login-bg.csc2025bg {
+  height: 460px;
+  position: relative;
+  top: calc(50% - 230px);
+  left: 20%;
+  padding: 0 25.6px;
+}
+
+.login-content {
+  width: 700px;
+  height: 100%;
+  background: #fff;
+  font-size: 12px;
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- 表单 */
+
+.login-form {
+  width: 55%;
+  margin: 40px auto 30px;
+}
+
+.login-form .login-form-title {
+  font-size: 24px;
+  font-family: "黑体", SimHei, "Microsoft YaHei", sans-serif;
+  color: #303133;
+  line-height: 27px;
+}
+
+.item {
+  width: 100%;
+  margin-top: 30px;
+  text-align: left;
+  position: relative;
+}
+
+.item input {
+  outline: none;
+  box-shadow: none;
+  width: 100%;
+  padding: 13px 0;
+  line-height: 1;
+  color: #27274a;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  text-indent: 1em;
+  font-family: inherit;
+  background: #fff;
+}
+
+.item input::placeholder {
+  color: #999;
+}
+
+.item input:focus {
+  border-color: #1a8cfe;
+}
+
+.areaBox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px 0 0 4px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 14px;
+  color: #27274a;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.areaBox .caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #c0c4cc;
+  margin-left: 8px;
+}
+
+.userNameInput {
+  padding-left: 94px !important;
+}
+
+.password i.eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.password i.eye svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #c0c4cc;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
+.password i.eye:hover svg {
+  stroke: #909399;
+}
+
+/* 验证码 */
+.captcha {
+  padding-right: 110px;
+}
+
+.item.captcha {
+  padding-left: 0;
+}
+
+.captcha .captcha-img {
+  position: absolute;
+  right: 0;
+  top: 22px;
+  transform: translateY(-50%);
+  width: 100px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 3px;
+  background: #f2f6ff;
+}
+
+/* 学校下拉 */
+.s-select select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #27274a;
+  background: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.s-select select:focus {
+  border-color: #1a8cfe;
+}
+
+.s-select .select-caret {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-40%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #c0c4cc;
+  pointer-events: none;
+}
+
+/* 错误提示 */
+.main-error-tips {
+  font-size: 12px;
+  text-align: left;
+  color: #f56c6c;
+  margin: 8px auto 0;
+  height: 16px;
+  line-height: 16px;
+  overflow: hidden;
+}
+
+/* 按钮 */
+.btn {
+  display: inline-block;
+  margin-bottom: 0;
+  font-weight: 400;
+  text-align: center;
+  cursor: pointer;
+  background-image: none;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  font-size: 14px;
+  border-radius: 4px;
+  -webkit-user-select: none;
+  user-select: none;
+  height: 40px;
+  padding: 0;
+  line-height: 40px;
+}
+
+.btn:active {
+  box-shadow: none;
+}
+
+.btn.btn-login {
+  width: 100%;
+  background-color: #1a8cfe;
+  border-color: #1a8cfe;
+  margin-top: 35px;
+  color: #fff;
+}
+
+.btn.btn-login:hover {
+  background-color: #0f7ce6;
+  border-color: #0f7ce6;
+}
+
+.btn.btn-login.loading {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.a-warp {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.forget-password {
+  color: #1a8cfe;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-regist {
+  color: #606266;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-regist span {
+  color: #1a8cfe;
+}
+
+/* 其他登录方式 */
+.elseStyleBox > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #b3b3b3;
+  margin: 35px 0 14px;
+  font-size: 14px;
+}
+
+.elseStyleBox > p b {
+  width: calc(50% - 48px);
+  height: 1px;
+  background-color: #d8dce3;
+  display: block;
+}
+
+.elseStyleBox > div {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  box-sizing: border-box;
+  justify-content: space-around;
+}
+
+.elseStyleBox > div > p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 25px;
+  cursor: pointer;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.elseStyleBox > div > p:nth-last-of-type(1) {
+  margin-right: 0;
+}
+
+.elseStyleBox > div > p img {
+  height: 36px;
+}
+
+.elseStyleBox > div > p:nth-of-type(2) img {
+  height: 32px;
+  margin-top: 4px;
+}
+
+.elseStyleBox > div > p span {
+  margin-top: 5px;
+  color: #333;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.elseStyleBox > div > p:hover span {
+  color: #1a8cfe;
+}
+
+/* 主持人入口 */
+.host-entry {
+  position: fixed;
+  right: 22px;
+  bottom: 18px;
+  font-size: 12px;
+  color: #8a97ad;
+  z-index: 5;
+  border-bottom: 1px dashed #b9c6da;
+  padding-bottom: 1px;
+}
+
+.host-entry:hover {
+  color: #1a8cfe;
+}
+
+/* ---------------------------------------------------------------- 适配 */
+
+@media (max-width: 768px) {
+  .phidden {
+    display: none;
+  }
+
+  .login-wrap {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* 表单也在bg-pic内：只能隐藏装饰图，不能隐藏整个容器。 */
+  .bg-pic {
+    display: block;
+    height: auto;
+    overflow: visible;
+    padding: 20px 16px 12px;
+  }
+
+  .img-bg,
+  .admin-bg-wrap1 {
+    display: none;
+  }
+
+  .bg-pic .logo-pic {
+    position: static;
+    padding: 8px 4px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-pic.logo-csc2025 img {
+    width: 150px;
+    height: auto;
+    padding-right: 12px;
+  }
+
+  .bg-pic .logo-pic p {
+    font-size: 19px;
+    line-height: 28px;
+    padding-left: 12px;
+    white-space: nowrap;
+  }
+
+  .bg-pic .logo-pic p:after {
+    height: 28px;
+  }
+
+  .login-content-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    transform: none;
+    display: block;
+    height: auto;
+    max-width: 440px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px #20325412;
+  }
+
+  .login-form {
+    width: calc(100% - 40px);
+    margin: 28px 20px 20px;
+    padding-bottom: 16px;
+  }
+
+  .login-content {
+    width: 100%;
+    height: auto;
+    padding: 1px 0;
+    border-radius: inherit;
+  }
+
+  .login-form input,
+  .login-form select {
+    font-size: 16px;
+  }
+
+  .login-form .login-form-title {
+    font-size: 21px;
+    line-height: 30px;
+  }
+
+  .logo-mobile {
+    display: block;
+  }
+
+  .btn-login {
+    border-radius: 100px;
+    margin-top: 24px;
+    height: 50px;
+    line-height: 50px;
+  }
+
+  .host-entry {
+    position: static;
+    display: block;
+    width: max-content;
+    margin: 12px 22px 20px auto;
+  }
+}

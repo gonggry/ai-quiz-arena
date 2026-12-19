@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>统一身份认证</title>
+<link rel="stylesheet" href="/assets/login.css?v=20261106-ai06">
+</head>
+<body><a href="/preview" style="position:fixed;right:20px;top:16px;z-index:10000;color:white;background:#17458a;padding:12px;border-radius:8px">进入本机演示</a>
+<div class="wrapper">
+  <div class="login-wrap">
+    <div class="bg-pic">
+      <div class="img-bg" style="width:100%;height:100%;background:linear-gradient(130deg,#143677,#277ed5)"></div>
+      <div class="logo-pic logo-csc2025">
+        <strong style="color:white;font:700 24px system-ui">AI Quiz Arena</strong>
+        <p>统一身份认证</p>
+      </div>
+
+      <div class="login-content-wrap">
+        <div class="admin-bg-wrap1">
+          
+        </div>
+
+        <div class="login-content">
+          <!-- 手机号登录：个人账号，用于个人接力 -->
+          <form class="login-form" id="phoneForm" autocomplete="off">
+            <div class="login-form-title">手机号登录</div>
+
+            <div class="username item">
+              <div class="areaBox"><span>+86</span><i class="caret"></i></div>
+              <input class="userNameInput" id="phone" type="text" inputmode="numeric" maxlength="11" placeholder="请输入手机号">
+            </div>
+
+            <div class="password item">
+              <input id="phonePwd" type="password" maxlength="32" placeholder="请输入密码">
+              <i class="eye" data-target="phonePwd" title="显示/隐藏密码">
+                <svg viewBox="0 0 24 24"><path d="M1.6 12S5.6 5.6 12 5.6 22.4 12 22.4 12 18.4 18.4 12 18.4 1.6 12 1.6 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+              </i>
+            </div>
+
+            <div class="captcha item">
+              <input id="phoneCap" type="text" maxlength="4" autocomplete="off" placeholder="请输入验证码">
+              <img class="captcha-img" id="phoneCapImg" alt="验证码" title="点击刷新">
+            </div>
+
+            <p class="main-error-tips" id="phoneErr"></p>
+
+            <a class="btn btn-login btn-primary" id="phoneSubmit">登 录</a>
+
+            <div class="a-warp">
+              <a class="forget-password">忘记密码</a>
+              <a class="btn-regist">还没有账号？<span>去注册&gt;</span></a>
+            </div>
+
+            <div class="elseStyleBox">
+              <p><b></b>其他登录方式<b></b></p>
+              <div>
+                <p data-mode="team">
+                  
+                  <span>学工号/团队账号登录</span>
+                </p>
+                <p>
+                  
+                  <span>CARSI登录</span>
+                </p>
+                <p>
+                  
+                  <span>本校身份认证</span>
+                </p>
+              </div>
+            </div>
+          </form>
+
+          <!-- 学工号/团队账号登录：团队账号，用于团队抢答与 AI 专项 -->
+          <form class="login-form hidden" id="teamForm" autocomplete="off">
+            <div class="login-form-title">学工号/团队账号登录</div>
+
+            <div class="s-select item">
+              <select id="school">
+                <option value="演示学校">演示学校</option>
+                <option value="宁波大学">宁波大学</option>
+                <option value="浙江大学">浙江大学</option>
+              </select>
+              <i class="caret select-caret"></i>
+            </div>
+
+            <div class="username item">
+              <input id="teamAccount" type="text" maxlength="30" value="" placeholder="请输入学工号/团队账号">
+            </div>
+
+            <div class="password item">
+              <input id="teamPwd" type="password" maxlength="32" placeholder="请输入密码">
+              <i class="eye" data-target="teamPwd" title="显示/隐藏密码">
+                <svg viewBox="0 0 24 24"><path d="M1.6 12S5.6 5.6 12 5.6 22.4 12 22.4 12 18.4 18.4 12 18.4 1.6 12 1.6 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+              </i>
+            </div>
+
+            <div class="captcha item">
+              <input id="teamCap" type="text" maxlength="4" autocomplete="off" placeholder="请输入验证码">
+              <img class="captcha-img" id="teamCapImg" alt="验证码" title="点击刷新">
+            </div>
+
+            <p class="main-error-tips" id="teamErr"></p>
+
+            <a class="btn btn-login btn-primary" id="teamSubmit">登 录</a>
+
+            <div class="a-warp">
+              <a class="forget-password">忘记密码</a>
+              <a class="btn-regist">还没有账号？<span>去注册&gt;</span></a>
+            </div>
+
+            <div class="elseStyleBox">
+              <p><b></b>其他登录方式<b></b></p>
+              <div>
+                <p data-mode="phone">
+                  
+                  <span>手机号登录</span>
+                </p>
+                <p>
+                  
+                  <span>本校身份认证</span>
+                </p>
+                <p>
+                  
+                  <span>CARSI登录</span>
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <a class="host-entry" href="/host">主持人控场台</a>
+  </div>
+</div>
+
+<script src="/assets/login.js"></script>
+</body>
+</html>

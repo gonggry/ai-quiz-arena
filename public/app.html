@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年大学生「AI+信息素养」大赛浙江赛区决赛</title>
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+
+<svg class="waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="wg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dbe8fd"/>
+      <stop offset="1" stop-color="#b6cdf4"/>
+    </linearGradient>
+    <linearGradient id="wg2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#c3d7f8"/>
+      <stop offset="1" stop-color="#a4c1ee"/>
+    </linearGradient>
+    <linearGradient id="wg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fc0ee"/>
+      <stop offset="1" stop-color="#7ea8e6"/>
+    </linearGradient>
+  </defs>
+  <path d="M0,470 C210,392 372,596 640,548 C900,502 1010,352 1250,398 C1338,415 1400,452 1440,470 L1440,900 L0,900 Z" fill="url(#wg1)" opacity=".62"/>
+  <path d="M0,586 C250,520 430,712 700,668 C980,622 1100,486 1440,556 L1440,900 L0,900 Z" fill="url(#wg2)" opacity=".55"/>
+  <path d="M0,720 C300,660 560,792 880,742 C1140,702 1280,676 1440,706 L1440,900 L0,900 Z" fill="url(#wg3)" opacity=".45"/>
+</svg>
+
+<header class="topbar">
+  <div class="welcome">本机训练 · 非官方<span class="mode-chip hidden" id="modeChip">自动模式</span></div>
+  <div class="userbox">
+    <span class="u-item">姓名：<em id="uName">—</em></span>
+    <span class="u-item">学工号：<em id="uId">—</em></span>
+    <span class="u-item">手机号：<em id="uPhone">—</em></span>
+    <span class="u-item u-type">赛事类型：<em id="uType">团队模式</em></span>
+    <span class="clock" id="clock" title="极速对抗总剩余时间">38:00</span>
+    <div class="avatar" id="avatar">A</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1 class="page-title" id="pageTitle">（个人接力）2026年大学生“AI+信息素养”大赛浙江赛区决赛【本科生赛道】</h1>
+    <div class="head-actions">
+      <button class="ghost-btn" id="practiceBtn">练习模式</button>
+      <button class="ghost-btn" id="logoutBtn">退出登录</button>
+    </div>
+  </div>
+
+  <div id="view" class="view"></div>
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="connection-status" id="connectionStatus" role="status">正在连接…</div>
+<div class="pause-overlay hidden" id="pauseOverlay"><div><h2>训练已暂停</h2><p>倒计时与个人用时均已停止。</p><button class="btn-primary" data-act="resume" id="resumeAuto">继续训练</button><p>人工控场模式请等待主持人继续。</p></div></div>
+
+<!-- 练习模式 -->
+<div class="modal hidden" id="practiceModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>练习模式 · 不计时自由刷题</h3>
+      <button class="modal-close" id="practiceClose">×</button>
+    </div>
+    <div class="modal-body" id="practiceBody">
+      <p class="muted">加载中…</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-line" id="practicePrev">上一题</button>
+      <span class="practice-index" id="practiceIndex">0 / 0</span>
+      <button class="btn-line" id="practiceNext">下一题</button>
+      <button class="btn-blue" id="practiceReveal">显示答案</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

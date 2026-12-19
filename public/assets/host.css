@@ -11,7 +11,7 @@ body.host-body {
   position: sticky;
   top: 0;
   z-index: 5;
-  height: 50px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -30,6 +30,14 @@ body.host-body {
   font-weight: 600;
 }
 
+.ht-title { font-size: 16px; line-height: 1.45; }
+.ht-title small { display: block; font-size: 12px; font-weight: 400; color: #576a87; }
+@media (max-width: 900px) {
+  .host-top { position: relative; flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+  .ht-right { flex-wrap: wrap; gap: 7px; }
+  .ht-title small { font-size: 11.5px; }
+  .ht-ver { display: none; }
+}
 .live-dot {
   width: 8px;
   height: 8px;
@@ -883,3 +891,10 @@ body.host-body {
 
 /* 历史成绩逐题明细：作答/正确答案列带选项原文，过长省略并可悬停查看全文 */
 .hd-clip{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width: 580px) {
+  .dash .cfg-grid { grid-template-columns: minmax(0,1fr); }
+  .cfg-grid label, .cfg-grid select, .cfg-grid input { min-width: 0; width: 100%; }
+  .ht-right { gap: 8px; }
+  .ht-team { flex: 1; }
+  .live-dot { flex: none; }
+}
